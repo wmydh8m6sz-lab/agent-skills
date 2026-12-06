@@ -67,6 +67,24 @@ Review UI code for compliance with web interface best practices. Audits your cod
 - Touch & Interaction (touch-action, tap-highlight)
 - Locale & i18n (Intl.DateTimeFormat, Intl.NumberFormat)
 
+### itodi-shopper-sim
+
+Safe multi-agent shopper simulation for the ITODI furniture e-shop. Synthetic personas drive real Playwright browser sessions, Claude agents judge each session as their persona, and two Apple-HIG specialists write joint recommendations into a Polish report. Measured technical facts are kept apart from simulated opinions.
+
+**Use when:**
+
+- "Przetestuj sklep agentami"
+- "Symulacja klientów ITODI"
+- "Pilotaż 20 agentów", "uruchom 100/1000 agentów"
+
+**What it produces:**
+
+- Score 0–100, simulated conversion and cart abandonment with 95% intervals
+- Abandonment map, problem frequency, configurator assessment
+- Real technical bugs (measured) separated from agents' opinions (simulated)
+- Top 20 recommendations, priorities, design proposals, sales impact range
+- Safety audit: no add-to-cart, no checkout, no forms, trackers and payments blocked
+
 ### writing-guidelines
 
 Review docs and prose for compliance with the Vercel writing handbook. Audits your pages for 80+ rules covering voice, structure, content types, code samples, typography, and AI workflow.

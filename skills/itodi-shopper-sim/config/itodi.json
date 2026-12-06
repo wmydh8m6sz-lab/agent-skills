@@ -1,0 +1,23 @@
+{
+  "shop": "ITODI",
+  "baseUrl": "https://itodi.pl",
+  "homePath": "/?id_lang=1",
+  "cartPath": "/koszyk?action=show",
+  "searchPath": "/szukaj?controller=search&s=",
+  "environment": "production",
+  "allowCartWrites": false,
+  "concurrency": 2,
+  "pauseBetweenActionsMs": [700, 1800],
+  "pauseBetweenSessionsMs": 4000,
+  "blockHosts": "googletagmanager|google-analytics|analytics\\.google|facebook|fbcdn|doubleclick|hotjar|clarity\\.ms|cookiebot|consentcdn|tiktok|bing|pinterest|criteo|trustedshops\\.com/.*track|przelewy24|payu|paypal|stripe|tpay|blik",
+  "forbiddenClickText": "Dodaj do koszyka|Do koszyka|Zamów|Kupuję|Kupuj|Zapłać|Płacę|Złóż zamówienie|Wyślij|Zapisz / wyślij|Zezwól|Akceptuj|Zaakceptuj|Subskrybuj|Zapisz się",
+  "forbiddenWritePaths": "koszyk|cart|order|zamowienie|checkout|kontakt|contact|newsletter|save|send|wyslij|login|logowanie|rejestr|account|konto|payment",
+  "categories": {
+    "wardrobe": { "label": "szafa", "menu": "SZAFY", "categoryPath": "/szafy", "configurator": "/module/itodiconfigurator/configurator?type=wardrobe&entry=home", "search": "szafa na wymiar", "defaultDims": [142, 260, 60] },
+    "sideboard": { "label": "komoda", "menu": "KOMODY", "categoryPath": "/komody", "configurator": "/module/itodiconfigurator/configurator?type=sideboard&entry=home", "search": "komoda", "defaultDims": [150, 80, 45] },
+    "rtv_sideboard": { "label": "szafka RTV", "menu": "SZAFKI RTV", "categoryPath": "/szafki-rtv", "configurator": "/module/itodiconfigurator/configurator?type=rtv_sideboard&entry=home", "search": "szafka rtv", "defaultDims": [180, 50, 40] },
+    "bookcase": { "label": "regał", "menu": "REGAŁY", "categoryPath": "/regaly", "configurator": "/module/itodiconfigurator/configurator?type=bookcase&entry=home", "search": "regał na książki", "defaultDims": [120, 200, 35] },
+    "nightstand": { "label": "szafka nocna", "menu": "SZAFKI NOCNE", "categoryPath": "/stoliki-nocne", "configurator": "/module/itodiconfigurator/configurator?type=nightstand&entry=home", "search": "szafka nocna", "defaultDims": [50, 55, 40] },
+    "bathroom_cabinet": { "label": "szafka łazienkowa", "menu": "ŁAZIENKA", "categoryPath": "/szafki-lazienkowe", "configurator": "/module/itodiconfigurator/configurator?type=bathroom_cabinet&entry=home", "search": "szafka łazienkowa", "defaultDims": [80, 60, 45] }
+  }
+}
