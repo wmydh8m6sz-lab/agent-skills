@@ -122,7 +122,10 @@ async function runOne(p, idx, browser) {
       if (how === 'nie znaleziono') {
         if (dev.mobile) { const burger = page.locator('button.menu-trigger:visible, header button[aria-label*="enu" i]:visible').first(); if (await vis(burger)) { await burger.click().catch(() => {}); await pause(); } }
         const link = page.locator(`a[href$="${cat.categoryPath}"]:visible`).first();
-        if (await vis(link)) { await safeClick(link); await page.waitForLoadState('load').catch(() => {}); how = dev.mobile ? 'menu (hamburger)' : 'menu główne'; }
+        if (await vis(link)) {
+          try { await safeClick(link); how = dev.mobile ? 'menu (hamburger)' : 'menu główne'; }
+          catch (err) { if (/SAFETY/.test(err.message)) throw err; await gotoTimed(base + cat.categoryPath); how = 'link w menu nieklikalny (zasłonięty) – wejście bezpośrednie'; }
+          await page.waitForLoadState('load').catch(() => {}); }
         else { await gotoTimed(base + cat.categoryPath); how = 'nie znalazł w menu – wejście bezpośrednie'; }
       }
       await observe('kategoria', { ms: Date.now() - t0, navigation: how, productCount: await page.locator('a[href*="/produkty/"]').count().catch(() => 0) });

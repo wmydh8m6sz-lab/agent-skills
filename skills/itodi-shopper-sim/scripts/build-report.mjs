@@ -49,6 +49,8 @@ if (Math.max(...medReady) > 5000) techBugs.push(['Konfigurator gotowy do użycia
 if (M.httpErrors.length) techBugs.push(['Błędy HTTP na stronach sklepu', M.httpErrors.map((h) => `${h.error} (${h.sessions})`).join(', '), 'poważny']);
 if (M.dimensionsClamped.length) techBugs.push(['Wymiary wpisane przez klienta zostały zmienione przez konfigurator', M.dimensionsClamped.map((d) => `${d.persona} ${furnName[d.furniture]}: ${Object.entries(d.result).filter(([, v]) => v.wanted !== v.accepted).map(([k, v]) => `${k} ${v.wanted}→${v.accepted}`).join(', ')}${d.messages.length ? ' (komunikat: ' + d.messages.join(' ') + ')' : ' (bez komunikatu)'}`).join('; '), 'poważny']);
 if (M.materialPriceUnchanged.length) techBugs.push(['Cena nie zmieniła się po wyborze droższej rodziny materiału (do weryfikacji – możliwe, że wybór wymaga kliknięcia konkretnego dekoru)', M.materialPriceUnchanged.join('; '), 'do weryfikacji']);
+const verified = fs.existsSync(path.join(RUN, 'verified.json')) ? JSON.parse(fs.readFileSync(path.join(RUN, 'verified.json'), 'utf8')) : [];
+verified.forEach((v) => techBugs.push([v.finding, v.status, 'zweryfikowane']));
 const matD = Object.entries(M.materialDiscoverability).map(([k, v]) => `${k} (${v})`).join(', ');
 
 const top20 = (JT?.top20 || []).map((r) => `<tr><td class="n">${r.rank}</td><td><b>${e(r.title)}</b><div class="muted">${e(r.problem)}</div></td><td>${e(r.change)}<div class="ev">${e(r.evidence)}</div><div class="hig">${e(r.higPrinciple)}</div></td><td><span class="pill p-${e(r.priority)}">${e(r.priority)}</span></td><td>${e(r.impact)}</td><td>${e(r.effort)}</td></tr>`).join('');

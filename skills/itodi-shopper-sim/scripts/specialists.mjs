@@ -9,6 +9,7 @@ const RUN = path.resolve(args.run);
 const model = args.model || 'opus';
 const PANEL = path.join(RUN, 'panel'); fs.mkdirSync(path.join(PANEL, 'shots'), { recursive: true });
 const agg = JSON.parse(fs.readFileSync(path.join(RUN, 'aggregate.json'), 'utf8'));
+const verified = fs.existsSync(path.join(RUN, 'verified.json')) ? JSON.parse(fs.readFileSync(path.join(RUN, 'verified.json'), 'utf8')) : [];
 const appleDirs = [args['apple-ui'], args['apple-design']].filter((d) => d && fs.existsSync(d)).map((d) => path.resolve(d));
 
 // Representative screenshots: one session per device class, every stage.
@@ -26,7 +27,7 @@ Masz dane z badania: ${agg.nSessions} rzeczywistych sesji przeglądarki (pomiary
 Zrzuty ekranu reprezentatywnych sesji (obejrzyj wszystkie narzędziem Read):
 ${shots.map((s) => '- ' + s).join('\n')}
 Standard oceny: skille Apple w katalogach ${appleDirs.join(' oraz ')} – przeczytaj ich SKILL.md i potrzebne pliki references (zasady HIG: clarity, deference, depth, hierarchia, typografia, kolor, układ, feedback, przyciski; wzorce stron produktowych apple.com). Powołuj się na konkretne zasady.
-Rozróżniaj zawsze: [pomiar] – fakt zapisany liczbowo w aggregate.json (czasy, błędy JS/HTTP, ukryty „Dalej”, ceny); [zrzut] – coś widocznego na pojedynczym zrzucie (to chwila w czasie, np. obrazki mogły się jeszcze ładować – oznacz „do weryfikacji”, jeśli nie potwierdza tego pomiar); [symulacja] – opinia person; [ekspert] – Twój osąd. Nie przedstawiaj symulacji jako danych klientów. Pisz po polsku.`;
+${verified.length ? 'Ustalenia zweryfikowane ręcznie (mają pierwszeństwo przed interpretacją zrzutów):\n' + verified.map((v) => '- ' + v.finding + ' [' + v.status + ']').join('\n') + '\n' : ''}Rozróżniaj zawsze: [pomiar] – fakt zapisany liczbowo w aggregate.json (czasy, błędy JS/HTTP, ukryty „Dalej”, ceny); [zrzut] – coś widocznego na pojedynczym zrzucie (to chwila w czasie, np. obrazki mogły się jeszcze ładować – oznacz „do weryfikacji”, jeśli nie potwierdza tego pomiar); [symulacja] – opinia person; [ekspert] – Twój osąd. Nie przedstawiaj symulacji jako danych klientów. Pisz po polsku.`;
 
 const roles = {
   'ui-designer': `Jesteś „Senior UI/UX Designer” z wieloletnim doświadczeniem w projektowaniu według Apple Human Interface Guidelines i stylu apple.com. Oceniasz NIEZALEŻNIE (nie znasz opinii drugiego specjalisty): hierarchię wizualną, typografię, kolor i kontrast, odstępy i siatkę, spójność komponentów, jakość zdjęć/podglądu 3D, czytelność konfiguratora, wersję mobilną (dotyk, rozmiary celów), mikrointerakcje i feedback.`,
